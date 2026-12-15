@@ -1,0 +1,47 @@
+{
+  "recipe_id": "list-browser-bridges",
+  "version": 1,
+  "publisher_id": "recued-core",
+  "recipe": {
+    "recipe_id": "list-browser-bridges",
+    "chat_exposed": true,
+    "version": 1,
+    "ttl": 0,
+    "metadata": {
+      "name": "List browser bridges",
+      "description": "Use “List browser bridges” in Recued. List paired browser IDs, names and connection status, including offline browsers. Reads no pages. List browser tabs discovers tabs across browsers in one call when you need an existing page.",
+      "author": "recued-core",
+      "supported_platforms": [],
+      "variant_group": "list-browser-bridges",
+      "tags": [
+        "browser",
+        "web",
+        "pack:browser-toolkit"
+      ],
+      "budget_ms": 60000,
+      "min_recued_version": "26.11.10",
+      "concurrency_safe": true
+    },
+    "variables": {},
+    "requires": [],
+    "depends_on": [],
+    "steps": [
+      {
+        "id": "bridges",
+        "op": "core.dom.bridges",
+        "args": {
+          "target": "*://*/*"
+        }
+      }
+    ],
+    "output": {
+      "render": [
+        {
+          "type": "json",
+          "source": "step.bridges",
+          "label": "Browsers"
+        }
+      ]
+    }
+  }
+}

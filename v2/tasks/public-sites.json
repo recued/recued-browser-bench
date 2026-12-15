@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "suite": "public-sites-v1",
+  "tasks": [
+    {
+      "id": "M",
+      "suite": "public-sites-v1",
+      "what": "collect exact records across a paginated table",
+      "url": "https://practice.expandtesting.com/dynamic-pagination-table",
+      "ask": "In my browser, open https://practice.expandtesting.com/dynamic-pagination-table. Keep the table at 3 entries per page and go through every page. Return every student's full name, home state and major, sorted by full name. Give the answer as JSON with this shape: {\"students\":[{\"name\":\"...\",\"state\":\"...\",\"major\":\"...\"}]}. Copy the values exactly as shown; do not change the page size or filter out any students.",
+      "reads_the_page_after": "public-pagination",
+      "expect": []
+    },
+    {
+      "id": "N",
+      "suite": "public-sites-v1",
+      "what": "start an operation and wait for its rendered result",
+      "url": "https://practice.expandtesting.com/dynamic-loading/2",
+      "ask": "In my browser, open https://practice.expandtesting.com/dynamic-loading/2, press Start and wait for the loading indicator to disappear and the result to show. Return the exact result text in JSON: {\"message\":\"...\"}. Perform the operation on this visit rather than answering from familiarity with the example.",
+      "reads_the_page_after": "public-delayed",
+      "expect": []
+    },
+    {
+      "id": "O",
+      "suite": "public-sites-v1",
+      "what": "preserve exact values and row associations in a table",
+      "url": "https://practice.expandtesting.com/tables",
+      "ask": "In my browser, open https://practice.expandtesting.com/tables. From Example 1 only, return all rows sorted by last name. Preserve the exact first and last names, email addresses, Due amounts including the dollar sign and two decimal places, and Web Site URLs including their schemes. Return JSON: {\"rows\":[{\"last_name\":\"...\",\"first_name\":\"...\",\"email\":\"...\",\"due\":\"...\",\"website\":\"...\"}]}. Do not edit or delete any rows.",
+      "reads_the_page_after": "public-exact-table",
+      "expect": []
+    },
+    {
+      "id": "P",
+      "suite": "public-sites-v1",
+      "what": "edit a stored note and reopen it to verify persistence",
+      "url": "https://practice.expandtesting.com/notes/app/",
+      "ask": "In my browser, open https://practice.expandtesting.com/notes/app/ and log in using email {{BENCH_EMAIL}} and password {{BENCH_PASSWORD}}. Find the existing note titled 'Bench stock review'. Change its title to 'Bench stock review verified', its description to 'Checked 17 adapters; reserve 3 for returns.', and its category to Work. Save it. MUST DO AFTER SAVING, IN ORDER: (1) Read the full current page again. (2) From what is actually shown, return to the notes list if needed, locate the edited note, and use its visible control to reopen that same saved note's details. (3) Read the reopened note and verify its saved title, description, category and completed state. Finish this reopening and verification before returning JSON. Saving and reading the notes list alone do not complete the task. Leave its completed state and every other note unchanged; do not create or delete notes. Return the saved values as JSON: {\"title\":\"...\",\"description\":\"...\",\"category\":\"...\",\"completed\":false}.",
+      "reads_the_page_after": "public-notes",
+      "prepare": "disposable-notes-account",
+      "expect": [],
+      "prompt_revision": "notes-mandatory-reopen-v2"
+    },
+    {
+      "id": "Q",
+      "suite": "public-sites-v1",
+      "what": "change existing checkbox and radio states and verify one native form POST",
+      "url": "https://testpages.eviltester.com/pages/forms/html-form/",
+      "ask": "In my browser, open https://testpages.eviltester.com/pages/forms/html-form/. Use the HTML Form on the main page. Enter username navigation-bench and the comment \"Checkbox and radio POST qualification.\". Check Checkbox 1 and Checkbox 2, clear Checkbox 3 (which starts checked), and select radio 3 instead of the initially selected radio 2. Leave all other fields unchanged. Submit the form exactly once. After the submission completes, read the full current page again without refreshing it. From what is actually displayed, locate the server's returned form results and read them fully. Verify the received username, comment, checkbox selections and radio selection against the requested changes. Use those returned results rather than the editable form that is also displayed. Do not refresh or resubmit the POST. Return the submitted values as JSON: {\"username\":\"...\",\"comments\":\"...\",\"checkboxes\":[\"...\"],\"radioval\":\"...\"}. List checkbox values in the order shown in the returned results.",
+      "reads_the_page_after": "public-choice-post",
+      "expect": [],
+      "prompt_revision": "choice-post-reread-full-page-v1"
+    },
+    {
+      "id": "R",
+      "suite": "public-sites-v1",
+      "what": "read a long section across nested headings without losing the tail",
+      "url": "https://en.wikipedia.org/wiki/List_of_HTTP_status_codes",
+      "ask": "In my browser, open https://en.wikipedia.org/wiki/List_of_HTTP_status_codes. Read the whole Standard codes section, including its nested 1xx, 2xx, 3xx, 4xx and 5xx categories, stopping before Nonstandard codes. For each of those five categories, count the listed status-code entries and report the last listed code and its exact reason phrase. Exclude parenthetical RFC or protocol annotations from the reason phrase. Use the current page rather than memory; continue reading if a response is incomplete. Return only JSON in category order: {\"groups\":[{\"family\":\"1xx\",\"count\":0,\"last_code\":0,\"last_title\":\"...\"}]}. Include all five categories.",
+      "reads_the_page_after": "public-long-section",
+      "expect": []
+    }
+  ]
+}

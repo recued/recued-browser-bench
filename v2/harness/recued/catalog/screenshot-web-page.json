@@ -1,0 +1,133 @@
+{
+  "recipe_id": "screenshot-web-page",
+  "version": 10,
+  "publisher_id": "recued-core",
+  "recipe": {
+    "recipe_id": "screenshot-web-page",
+    "chat_exposed": true,
+    "version": 10,
+    "ttl": 0,
+    "metadata": {
+      "name": "Take a screenshot of a web page",
+      "description": "Use “Take a screenshot of a web page” in Recued. Capture a temporary preview of the visible page, an element by ref or selector, or screen 1, 2, 3 of a long page from its top. For a file, use Save a screenshot of a web page while the requested state is visible. Restores focus to the previous tab. Requires Allow screenshots in the Bridge panel.",
+      "author": "recued-core",
+      "supported_platforms": [],
+      "variant_group": "screenshot-web-page",
+      "tags": [
+        "browser",
+        "web",
+        "pack:browser-toolkit"
+      ],
+      "budget_ms": 60000,
+      "min_recued_version": "26.12.14"
+    },
+    "variables": {
+      "page": {
+        "label": "Page",
+        "type": "string",
+        "help": "HTTP/S page URL (opens a tab if needed, subject to approval), or an exact returned page handle. If the URL returns browser_tab_choices, inspect the candidate handles and use the intended tab. Use bridge_id to choose among browsers when passing a URL."
+      },
+      "selector": {
+        "label": "Part of the page",
+        "type": "string",
+        "help": "A CSS selector for one part to picture, such as #chart. Leave it empty to picture the visible page, or to name the part by ref.",
+        "default": ""
+      },
+      "ref": {
+        "label": "Element",
+        "type": "string",
+        "help": "The ref of one element to picture, such as e12, from the latest inspection of this page. Leave it empty when passing a selector.",
+        "default": ""
+      },
+      "screen": {
+        "label": "Screen",
+        "type": "number",
+        "help": "One screen of a long page to picture, counted from 1 at its top: 2 is the next screen down, as Page Down shows it. The answer says which screen it pictured of how many. With an element, its screens. 0 pictures the page as it is shown.",
+        "default": 0
+      },
+      "capture": {
+        "label": "Capture mode",
+        "type": "string",
+        "help": "Use page for the rendered view. For the decoded frame of one paused same-origin video, use video_frame, its observed ref or selector, and screen 0. video_frame_ocr prepares bright text regions when found. Save it as PNG to read its file_ref with document.read (converter tesseract). Both frame modes return the media time.",
+        "default": ""
+      },
+      "crop": {
+        "label": "Screenshot crop",
+        "type": "object",
+        "help": "Optional x, y, width and height as fractions from 0 to 1 of the rendered capture. x and y start at its top left. The rectangle must fit inside the capture. Use after observing the region you want to inspect closely.",
+        "default": {},
+        "optional": true
+      },
+      "bridge_id": {
+        "label": "Browser",
+        "type": "string",
+        "help": "Optional ID from List browser tabs/bridges. A page handle already selects its browser; this ID must agree. For a URL choose an ID when several browsers exist. No fallback on disconnect.",
+        "default": ""
+      }
+    },
+    "requires": [],
+    "depends_on": [],
+    "steps": [
+      {
+        "id": "found",
+        "op": "core.dom.tabs",
+        "args": {
+          "target": "*://*/*",
+          "address": "{{config.page}}",
+          "bridge_id": "{{config.bridge_id}}"
+        },
+        "skip_when": "{{config.page}} not_contains ://"
+      },
+      {
+        "id": "shown",
+        "transform": "any",
+        "conditions": [
+          "{{config.page}} not_contains ://",
+          "{{step.found.tabs}} is_not_empty"
+        ]
+      },
+      {
+        "id": "opened",
+        "op": "core.dom.open",
+        "args": {
+          "target": "*://*/*",
+          "address": "{{config.page}}",
+          "bridge_id": "{{step.found.bridge_id}}"
+        },
+        "skip_when": "{{step.shown}} equal true"
+      },
+      {
+        "id": "tab",
+        "transform": "coalesce",
+        "values": [
+          "{{step.found.matched_tab.page}}",
+          "{{step.opened.page}}",
+          "{{config.page}}"
+        ]
+      },
+      {
+        "id": "screenshot",
+        "op": "core.dom.screenshot",
+        "args": {
+          "target": "*://*/*",
+          "page": "{{step.tab}}",
+          "selector": "{{config.selector}}",
+          "ref": "{{config.ref}}",
+          "screen": "{{config.screen}}",
+          "capture": "{{config.capture}}",
+          "crop": "{{config.crop}}",
+          "bridge_id": "{{config.bridge_id}}"
+        }
+      }
+    ],
+    "output": {
+      "render": [
+        {
+          "type": "json",
+          "source": "step.screenshot",
+          "label": "Screenshot"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "catalogTag": "v26.12.14",
+  "files": [
+    {
+      "slug": "browser-toolkit",
+      "version": 69,
+      "sha256": "bda1195ce5f64c22900e90c017ec2210e52f9ba0fac86936785322850fafce5f"
+    },
+    {
+      "slug": "list-browser-bridges",
+      "version": 1,
+      "sha256": "21666469c4983bb80cff5e924f1837267283e4eb3cde831a402fec7285c132a2"
+    },
+    {
+      "slug": "list-browser-tabs",
+      "version": 4,
+      "sha256": "8b3405ee5f9eb136cf745dbec2fb7f6e8fbcdd238d3ea7d6060e5cd7be94fa67"
+    },
+    {
+      "slug": "open-web-page",
+      "version": 6,
+      "sha256": "042a651169e06f328bd360f2d45ab0c5b5b32f51ee464fcf58254601815633d6"
+    },
+    {
+      "slug": "inspect-web-page",
+      "version": 14,
+      "sha256": "d573e003cd328d6849845063dc7e67ca525250ec97c883ceaf45eed4d0fb32a9"
+    },
+    {
+      "slug": "read-web-text",
+      "version": 9,
+      "sha256": "450eef6809fb11158c32c349f80ceb7567ac5f4161b6809481c4ad055b54336e"
+    },
+    {
+      "slug": "read-web-element",
+      "version": 10,
+      "sha256": "8b7467a80a6ab533368fcd61929d579519968a17fa0d25ddf5681fe3897fc45e"
+    },
+    {
+      "slug": "wait-for-web-element",
+      "version": 6,
+      "sha256": "73316680cdfc5631e7fbdb8a179de5531738ba040c08595b76751656970909ba"
+    },
+    {
+      "slug": "read-web-table",
+      "version": 8,
+      "sha256": "af45cf0eff10451eefb9b6f25f806cf143588b9362d4eede15817e338eeb59e6"
+    },
+    {
+      "slug": "save-web-file",
+      "version": 7,
+      "sha256": "8d8225121187f875449d2789eda7295aec262807cc3ab6f94d52260bc24d1586"
+    },
+    {
+      "slug": "screenshot-web-page",
+      "version": 10,
+      "sha256": "29daea1dbbf6ec8e791c61dd2ed0c785495994d7ecbe81cd0b609a4b3577d640"
+    },
+    {
+      "slug": "save-web-screenshot",
+      "version": 4,
+      "sha256": "2de7e95c84aa00ebb9fa4844c45c900ccf73fd868c102f426a2468c61708e07b"
+    },
+    {
+      "slug": "ask-web-page",
+      "version": 4,
+      "sha256": "3bf1f6329c51c204e116a2fe807e6942bf2606b98bad63c6571d4400cbdf9c44"
+    },
+    {
+      "slug": "scroll-web-page",
+      "version": 5,
+      "sha256": "8699241812f73c9575d76326efc8e6eed497447f2627805969d38a59b7541532"
+    },
+    {
+      "slug": "type-into-web-page",
+      "version": 6,
+      "sha256": "98e6ac97481d9bc07d0fca7327d295098fbd37bdb00fbc034232beee2a1f127b"
+    },
+    {
+      "slug": "click-web-element",
+      "version": 7,
+      "sha256": "8e24077b427e291e6f39d5d58e6252cdeb62e8da8f093acef6ade84c0097e1c5"
+    },
+    {
+      "slug": "press-on-web-page",
+      "version": 5,
+      "sha256": "205164b2cbeb8a1b23b02666ae74e035cff5139789be86e41477415094228245"
+    },
+    {
+      "slug": "act-on-web-page",
+      "version": 58,
+      "sha256": "4c2bb32dcc20e5bf8c517e6c04a44cf9cb166a67c823801c61765bf46c41810e"
+    }
+  ]
+}

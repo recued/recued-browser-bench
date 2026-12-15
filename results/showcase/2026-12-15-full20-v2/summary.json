@@ -1,0 +1,439 @@
+{
+  "arms": {
+    "recued-bridge": {
+      "first": 19,
+      "recovered": 1,
+      "correct": 20,
+      "tasks": 20,
+      "attempts": 21,
+      "retries": 1,
+      "missed": [],
+      "successful": {
+        "median_seconds": 23.705,
+        "median_tokens": 62123,
+        "median_calls": 2
+      },
+      "all": {
+        "calls": 54,
+        "input": null,
+        "output": null,
+        "total": null,
+        "known_tokens": 1582758,
+        "missing_usage": 1,
+        "measured_seconds": 566.7669999999999,
+        "untimed": 1
+      }
+    },
+    "recued-recipe": {
+      "first": 18,
+      "recovered": 0,
+      "correct": 18,
+      "tasks": 20,
+      "attempts": 26,
+      "retries": 6,
+      "missed": [
+        "G",
+        "O"
+      ],
+      "successful": {
+        "median_seconds": 7.395,
+        "median_tokens": 0,
+        "median_calls": 0
+      },
+      "all": {
+        "calls": 21,
+        "input": 21530,
+        "output": 733,
+        "total": 22263,
+        "known_tokens": 22263,
+        "missing_usage": 0,
+        "measured_seconds": 191.66,
+        "untimed": 0
+      },
+      "conversion": {
+        "attempts": 20,
+        "saved": 20,
+        "draft_seconds": 84.683,
+        "calls": 20,
+        "input": 18440,
+        "output": 615,
+        "total": 19055,
+        "known_tokens": 19055,
+        "missing_usage": 0
+      },
+      "execution": {
+        "runs": 26,
+        "zero_call_passes": 17,
+        "calls": 1,
+        "input": 3090,
+        "output": 118,
+        "total": 3208,
+        "known_tokens": 3208,
+        "missing_usage": 0
+      }
+    },
+    "browser-use": {
+      "first": 16,
+      "recovered": 1,
+      "correct": 17,
+      "tasks": 20,
+      "attempts": 32,
+      "retries": 12,
+      "missed": [
+        "L",
+        "P",
+        "Y"
+      ],
+      "successful": {
+        "median_seconds": 74.80009566599983,
+        "median_tokens": 64873,
+        "median_calls": 13
+      },
+      "all": {
+        "calls": 495,
+        "input": 2892410,
+        "output": 75533,
+        "total": 2967943,
+        "known_tokens": 2967943,
+        "missing_usage": 0,
+        "measured_seconds": 3036.943736874766,
+        "untimed": 0
+      }
+    },
+    "stagehand": {
+      "first": 11,
+      "recovered": 1,
+      "correct": 12,
+      "tasks": 20,
+      "attempts": 45,
+      "retries": 25,
+      "missed": [
+        "M",
+        "N",
+        "O",
+        "P",
+        "Q",
+        "R",
+        "X",
+        "Y"
+      ],
+      "successful": {
+        "median_seconds": 43.4755,
+        "median_tokens": 82887,
+        "median_calls": 7.5
+      },
+      "all": {
+        "calls": 524,
+        "input": null,
+        "output": null,
+        "total": null,
+        "known_tokens": 10272196,
+        "missing_usage": 1,
+        "measured_seconds": 3049.904,
+        "untimed": 0
+      }
+    },
+    "openclaw-browser": {
+      "first": 12,
+      "recovered": 1,
+      "correct": 13,
+      "tasks": 20,
+      "attempts": 42,
+      "retries": 22,
+      "missed": [
+        "M",
+        "N",
+        "O",
+        "P",
+        "Q",
+        "R",
+        "X"
+      ],
+      "successful": {
+        "median_seconds": 77.557,
+        "median_tokens": 126775,
+        "median_calls": 10
+      },
+      "all": {
+        "calls": 576,
+        "input": null,
+        "output": null,
+        "total": null,
+        "known_tokens": 11219760,
+        "missing_usage": 1,
+        "measured_seconds": 5332.182,
+        "untimed": 0
+      }
+    },
+    "hermes": {
+      "first": 13,
+      "recovered": 3,
+      "correct": 16,
+      "tasks": 20,
+      "attempts": 36,
+      "retries": 16,
+      "missed": [
+        "M",
+        "O",
+        "P",
+        "Q"
+      ],
+      "successful": {
+        "median_seconds": 93.852494597435,
+        "median_tokens": 175308.5,
+        "median_calls": 13
+      },
+      "all": {
+        "calls": 902,
+        "input": null,
+        "output": null,
+        "total": null,
+        "known_tokens": 17621699,
+        "missing_usage": 3,
+        "measured_seconds": 5260.998534440994,
+        "untimed": 3
+      }
+    }
+  },
+  "paired": {
+    "browser-use": {
+      "seconds": {
+        "pairs": 17,
+        "chat_lower": 16,
+        "ties": 0,
+        "median_percent": -70.44594509215165
+      },
+      "tokens": {
+        "pairs": 17,
+        "chat_lower": 8,
+        "ties": 0,
+        "median_percent": 14.048988022752146
+      },
+      "calls": {
+        "pairs": 17,
+        "chat_lower": 17,
+        "ties": 0,
+        "median_percent": -84.61538461538461
+      }
+    },
+    "stagehand": {
+      "seconds": {
+        "pairs": 12,
+        "chat_lower": 12,
+        "ties": 0,
+        "median_percent": -45.07399540213282
+      },
+      "tokens": {
+        "pairs": 12,
+        "chat_lower": 6,
+        "ties": 0,
+        "median_percent": -2.434873077712883
+      },
+      "calls": {
+        "pairs": 12,
+        "chat_lower": 12,
+        "ties": 0,
+        "median_percent": -76.38888888888889
+      }
+    },
+    "openclaw-browser": {
+      "seconds": {
+        "pairs": 13,
+        "chat_lower": 13,
+        "ties": 0,
+        "median_percent": -67.89478162568223
+      },
+      "tokens": {
+        "pairs": 13,
+        "chat_lower": 11,
+        "ties": 0,
+        "median_percent": -49.72193145069327
+      },
+      "calls": {
+        "pairs": 13,
+        "chat_lower": 13,
+        "ties": 0,
+        "median_percent": -78.57142857142857
+      }
+    },
+    "hermes": {
+      "seconds": {
+        "pairs": 16,
+        "chat_lower": 16,
+        "ties": 0,
+        "median_percent": -76.81135202138798
+      },
+      "tokens": {
+        "pairs": 16,
+        "chat_lower": 14,
+        "ties": 0,
+        "median_percent": -68.7070773167332
+      },
+      "calls": {
+        "pairs": 16,
+        "chat_lower": 16,
+        "ties": 0,
+        "median_percent": -86.19047619047619
+      }
+    }
+  },
+  "native_only": {
+    "attempts": [
+      "browser-use/P/2",
+      "stagehand/P/1"
+    ],
+    "native_rounds": 26,
+    "reported_tokens": 120173
+  },
+  "selected": {
+    "recued-bridge/A": "recued-bridge/A/1",
+    "recued-bridge/B": "recued-bridge/B/1",
+    "recued-bridge/C": "recued-bridge/C/1",
+    "recued-bridge/D": "recued-bridge/D/1",
+    "recued-bridge/E": "recued-bridge/E/1",
+    "recued-bridge/F": "recued-bridge/F/1",
+    "recued-bridge/G": "recued-bridge/G/1",
+    "recued-bridge/H": "recued-bridge/H/1",
+    "recued-bridge/I": "recued-bridge/I/1",
+    "recued-bridge/J": "recued-bridge/J/1",
+    "recued-bridge/K": "recued-bridge/K/1",
+    "recued-bridge/L": "recued-bridge/L/1",
+    "recued-bridge/M": "recued-bridge/M/1",
+    "recued-bridge/N": "recued-bridge/N/2",
+    "recued-bridge/O": "recued-bridge/O/1",
+    "recued-bridge/P": "recued-bridge/P/1",
+    "recued-bridge/Q": "recued-bridge/Q/1",
+    "recued-bridge/R": "recued-bridge/R/1",
+    "recued-bridge/X": "recued-bridge/X/1",
+    "recued-bridge/Y": "recued-bridge/Y/1",
+    "recued-recipe/A": "recued-recipe/A/1",
+    "recued-recipe/B": "recued-recipe/B/1",
+    "recued-recipe/C": "recued-recipe/C/1",
+    "recued-recipe/D": "recued-recipe/D/1",
+    "recued-recipe/E": "recued-recipe/E/1",
+    "recued-recipe/F": "recued-recipe/F/1",
+    "recued-recipe/G": "recued-recipe/G/4",
+    "recued-recipe/H": "recued-recipe/H/1",
+    "recued-recipe/I": "recued-recipe/I/1",
+    "recued-recipe/J": "recued-recipe/J/1",
+    "recued-recipe/K": "recued-recipe/K/1",
+    "recued-recipe/L": "recued-recipe/L/1",
+    "recued-recipe/M": "recued-recipe/M/1",
+    "recued-recipe/N": "recued-recipe/N/1",
+    "recued-recipe/O": "recued-recipe/O/4",
+    "recued-recipe/P": "recued-recipe/P/1",
+    "recued-recipe/Q": "recued-recipe/Q/1",
+    "recued-recipe/R": "recued-recipe/R/1",
+    "recued-recipe/X": "recued-recipe/X/1",
+    "recued-recipe/Y": "recued-recipe/Y/1",
+    "browser-use/A": "browser-use/A/1",
+    "browser-use/B": "browser-use/B/1",
+    "browser-use/C": "browser-use/C/1",
+    "browser-use/D": "browser-use/D/1",
+    "browser-use/E": "browser-use/E/1",
+    "browser-use/F": "browser-use/F/1",
+    "browser-use/G": "browser-use/G/1",
+    "browser-use/H": "browser-use/H/1",
+    "browser-use/I": "browser-use/I/1",
+    "browser-use/J": "browser-use/J/1",
+    "browser-use/K": "browser-use/K/1",
+    "browser-use/L": "browser-use/L/4",
+    "browser-use/M": "browser-use/M/1",
+    "browser-use/N": "browser-use/N/1",
+    "browser-use/O": "browser-use/O/1",
+    "browser-use/P": "browser-use/P/4",
+    "browser-use/Q": "browser-use/Q/1",
+    "browser-use/R": "browser-use/R/1",
+    "browser-use/X": "browser-use/X/4",
+    "browser-use/Y": "browser-use/Y/4",
+    "stagehand/A": "stagehand/A/1",
+    "stagehand/B": "stagehand/B/1",
+    "stagehand/C": "stagehand/C/1",
+    "stagehand/D": "stagehand/D/1",
+    "stagehand/E": "stagehand/E/1",
+    "stagehand/F": "stagehand/F/1",
+    "stagehand/G": "stagehand/G/1",
+    "stagehand/H": "stagehand/H/2",
+    "stagehand/I": "stagehand/I/1",
+    "stagehand/J": "stagehand/J/1",
+    "stagehand/K": "stagehand/K/1",
+    "stagehand/L": "stagehand/L/1",
+    "stagehand/M": "stagehand/M/4",
+    "stagehand/N": "stagehand/N/4",
+    "stagehand/O": "stagehand/O/4",
+    "stagehand/P": "stagehand/P/4",
+    "stagehand/Q": "stagehand/Q/4",
+    "stagehand/R": "stagehand/R/4",
+    "stagehand/X": "stagehand/X/4",
+    "stagehand/Y": "stagehand/Y/4",
+    "openclaw-browser/A": "openclaw-browser/A/1",
+    "openclaw-browser/B": "openclaw-browser/B/1",
+    "openclaw-browser/C": "openclaw-browser/C/1",
+    "openclaw-browser/D": "openclaw-browser/D/2",
+    "openclaw-browser/E": "openclaw-browser/E/1",
+    "openclaw-browser/F": "openclaw-browser/F/1",
+    "openclaw-browser/G": "openclaw-browser/G/1",
+    "openclaw-browser/H": "openclaw-browser/H/1",
+    "openclaw-browser/I": "openclaw-browser/I/1",
+    "openclaw-browser/J": "openclaw-browser/J/1",
+    "openclaw-browser/K": "openclaw-browser/K/1",
+    "openclaw-browser/L": "openclaw-browser/L/1",
+    "openclaw-browser/M": "openclaw-browser/M/4",
+    "openclaw-browser/N": "openclaw-browser/N/4",
+    "openclaw-browser/O": "openclaw-browser/O/4",
+    "openclaw-browser/P": "openclaw-browser/P/4",
+    "openclaw-browser/Q": "openclaw-browser/Q/4",
+    "openclaw-browser/R": "openclaw-browser/R/4",
+    "openclaw-browser/X": "openclaw-browser/X/4",
+    "openclaw-browser/Y": "openclaw-browser/Y/1",
+    "hermes/A": "hermes/A/1",
+    "hermes/B": "hermes/B/1",
+    "hermes/C": "hermes/C/1",
+    "hermes/D": "hermes/D/1",
+    "hermes/E": "hermes/E/1",
+    "hermes/F": "hermes/F/2",
+    "hermes/G": "hermes/G/1",
+    "hermes/H": "hermes/H/1",
+    "hermes/I": "hermes/I/1",
+    "hermes/J": "hermes/J/1",
+    "hermes/K": "hermes/K/1",
+    "hermes/L": "hermes/L/3",
+    "hermes/M": "hermes/M/4",
+    "hermes/N": "hermes/N/1",
+    "hermes/O": "hermes/O/4",
+    "hermes/P": "hermes/P/4",
+    "hermes/Q": "hermes/Q/4",
+    "hermes/R": "hermes/R/1",
+    "hermes/X": "hermes/X/1",
+    "hermes/Y": "hermes/Y/2"
+  },
+  "attempts": 202,
+  "first": 89,
+  "correct": 96,
+  "total": 120,
+  "all": {
+    "calls": 2572,
+    "input": null,
+    "output": null,
+    "total": null,
+    "known_tokens": 43686619,
+    "missing_usage": 6
+  },
+  "outage": {
+    "entries": 140,
+    "requests": 153,
+    "known_tokens": 0,
+    "missing_usage": 153,
+    "with_clock": 59,
+    "measured_seconds": 615.6688338328302,
+    "categories": {
+      "model transport failed": 97,
+      "registration and cleanup unconfirmed": 2,
+      "no recipe (no_actions)": 36,
+      "catalog setup failed": 4,
+      "no phase": 1
+    }
+  },
+  "physical_entries": 342,
+  "logged_requests": 2725
+}

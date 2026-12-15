@@ -1,0 +1,112 @@
+{
+  "recipe_id": "read-web-table",
+  "version": 8,
+  "publisher_id": "recued-core",
+  "recipe": {
+    "recipe_id": "read-web-table",
+    "chat_exposed": true,
+    "version": 8,
+    "ttl": 0,
+    "metadata": {
+      "name": "Read a table on a web page",
+      "description": "Use “Read a table on a web page” in Recued. Extract one HTML table or ARIA grid as columns and rows, up to 500 rows. Name an observed table/container by ref or CSS; empty selects the first table. Cells stay text, preserving currency and URLs. Use Act table/click/wait/table for known pagination; each read captures the displayed rows.",
+      "author": "recued-core",
+      "supported_platforms": [],
+      "variant_group": "read-web-table",
+      "tags": [
+        "browser",
+        "web",
+        "pack:browser-toolkit"
+      ],
+      "budget_ms": 60000,
+      "min_recued_version": "26.11.25",
+      "concurrency_safe": true
+    },
+    "variables": {
+      "page": {
+        "label": "Page",
+        "type": "string",
+        "help": "HTTP/S page URL (opens a tab if needed, subject to approval), or an exact returned page handle. If the URL returns browser_tab_choices, inspect the candidate handles and use the intended tab. Use bridge_id to choose among browsers when passing a URL."
+      },
+      "selector": {
+        "label": "Table",
+        "type": "string",
+        "help": "A CSS selector for the table, or for the part of the page it is in, such as #invoices or main. Leave it empty to read the first table, or to name it by ref. The answer includes data_ref and data_columns for data steps in Act on web pages; cells stay text until explicitly converted.",
+        "default": ""
+      },
+      "ref": {
+        "label": "Element",
+        "type": "string",
+        "help": "The ref of the table or of something in it, such as e12, from the latest inspection of this page. Leave it empty when passing a selector.",
+        "default": ""
+      },
+      "bridge_id": {
+        "label": "Browser",
+        "type": "string",
+        "help": "Optional ID from List browser tabs/bridges. A page handle already selects its browser; this ID must agree. For a URL choose an ID when several browsers exist. No fallback on disconnect.",
+        "default": ""
+      }
+    },
+    "requires": [],
+    "depends_on": [],
+    "steps": [
+      {
+        "id": "found",
+        "op": "core.dom.tabs",
+        "args": {
+          "target": "*://*/*",
+          "address": "{{config.page}}",
+          "bridge_id": "{{config.bridge_id}}"
+        },
+        "skip_when": "{{config.page}} not_contains ://"
+      },
+      {
+        "id": "shown",
+        "transform": "any",
+        "conditions": [
+          "{{config.page}} not_contains ://",
+          "{{step.found.tabs}} is_not_empty"
+        ]
+      },
+      {
+        "id": "opened",
+        "op": "core.dom.open",
+        "args": {
+          "target": "*://*/*",
+          "address": "{{config.page}}",
+          "bridge_id": "{{step.found.bridge_id}}"
+        },
+        "skip_when": "{{step.shown}} equal true"
+      },
+      {
+        "id": "tab",
+        "transform": "coalesce",
+        "values": [
+          "{{step.found.matched_tab.page}}",
+          "{{step.opened.page}}",
+          "{{config.page}}"
+        ]
+      },
+      {
+        "id": "table",
+        "op": "core.dom.table",
+        "args": {
+          "target": "*://*/*",
+          "page": "{{step.tab}}",
+          "selector": "{{config.selector}}",
+          "ref": "{{config.ref}}",
+          "bridge_id": "{{config.bridge_id}}"
+        }
+      }
+    ],
+    "output": {
+      "render": [
+        {
+          "type": "json",
+          "source": "step.table",
+          "label": "Table"
+        }
+      ]
+    }
+  }
+}

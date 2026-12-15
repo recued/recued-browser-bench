@@ -1,0 +1,86 @@
+{
+  "recipe_id": "click-web-element",
+  "version": 7,
+  "publisher_id": "recued-core",
+  "recipe": {
+    "recipe_id": "click-web-element",
+    "chat_exposed": true,
+    "version": 7,
+    "ttl": 0,
+    "metadata": {
+      "name": "Click on a web page",
+      "description": "Use “Click on a web page” in Recued. Click a link, button or other control by ref or text, such as Sign in. Asks you first, unless allowed on that site, naming it as the page shows it. A click cannot be undone. Clicks nothing if the page changed since its inspection. Answers where it lands and what changed. A saved export is available as a file.",
+      "author": "recued-core",
+      "supported_platforms": [],
+      "variant_group": "click-web-element",
+      "tags": [
+        "browser",
+        "web",
+        "pack:browser-toolkit"
+      ],
+      "budget_ms": 60000,
+      "min_recued_version": "26.12.14"
+    },
+    "variables": {
+      "page": {
+        "label": "Page",
+        "type": "string",
+        "help": "Exact page handle from the latest read/action, in its owning browser. This single-action tool needs a handle. After navigation use the returned new handle; Act accepts a URL when needed."
+      },
+      "ref": {
+        "label": "Element",
+        "type": "string",
+        "help": "The ref of the element, such as e12, from the latest inspection of this page. Leave it empty when naming it by its text.",
+        "default": ""
+      },
+      "text": {
+        "label": "Element by its text",
+        "type": "string",
+        "help": "Or what the element shows or is called on the page, as an inspection names it, such as Search Wikipedia or Sign in. Leave it empty when passing a ref.",
+        "default": ""
+      },
+      "role": {
+        "label": "Kind of element",
+        "type": "string",
+        "help": "With a text that several elements share, the kind of the one to click: button, link, checkbox, tab or menu item. Leave it empty otherwise.",
+        "default": ""
+      },
+      "bridge_id": {
+        "label": "Browser",
+        "type": "string",
+        "help": "Optional ID from List browser tabs/bridges. A page handle already selects its browser; this ID must agree. For a URL choose an ID when several browsers exist. No fallback on disconnect.",
+        "default": ""
+      }
+    },
+    "requires": [],
+    "depends_on": [],
+    "steps": [
+      {
+        "id": "click",
+        "op": "core.dom.click",
+        "args": {
+          "target": "*://*/*",
+          "page": "{{config.page}}",
+          "ref": "{{config.ref}}",
+          "text": "{{config.text}}",
+          "role": "{{config.role}}",
+          "bridge_id": "{{config.bridge_id}}"
+        }
+      }
+    ],
+    "output": {
+      "render": [
+        {
+          "type": "json",
+          "source": "step.click",
+          "label": "Clicked"
+        },
+        {
+          "type": "file_artifact",
+          "source": "step.click.file_artifacts",
+          "label": "Saved files"
+        }
+      ]
+    }
+  }
+}

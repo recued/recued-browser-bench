@@ -11,6 +11,10 @@ those upstream repositories or previously distributed copies.
 
 ## Separately licensed components
 
+- [Bridge 0.0.17](v2/versions/README.md) is the AGPL-3.0-only extension
+  packaged with v2. Its ZIP includes the license. The release-tag source
+  and archive hash are linked from the version notes.
+
 - `bridge/recued-bridge-0.0.8.zip` remains **AGPL-3.0-only**. The archive and its
   embedded license are unchanged. Its corresponding source and reproducible
   build are identified in [Bridge provenance](bridge/PROVENANCE.md). A copy of

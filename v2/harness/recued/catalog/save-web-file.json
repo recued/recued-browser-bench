@@ -1,0 +1,123 @@
+{
+  "recipe_id": "save-web-file",
+  "version": 7,
+  "publisher_id": "recued-core",
+  "recipe": {
+    "recipe_id": "save-web-file",
+    "chat_exposed": true,
+    "version": 7,
+    "ttl": 0,
+    "metadata": {
+      "name": "Save a file from a web page",
+      "description": "Use “Save a file from a web page” in Recued. Save a linked PDF, spreadsheet or other file among your files and return its name and size. Read the saved document to answer questions about its contents. Public files can be fetched by your server; signed-in downloads use your browser.",
+      "author": "recued-core",
+      "supported_platforms": [],
+      "variant_group": "save-web-file",
+      "tags": [
+        "browser",
+        "web",
+        "pack:browser-toolkit"
+      ],
+      "budget_ms": 390000,
+      "min_recued_version": "26.11.25"
+    },
+    "variables": {
+      "page": {
+        "label": "Page",
+        "type": "string",
+        "help": "HTTP/S page URL (opens a tab if needed, subject to approval), or an exact returned page handle. If the URL returns browser_tab_choices, inspect the candidate handles and use the intended tab. Use bridge_id to choose among browsers when passing a URL."
+      },
+      "ref": {
+        "label": "Link",
+        "type": "string",
+        "help": "The ref of the link to the file, such as e12, from the latest inspection of this page. Leave it empty when passing a selector or the file's address. A successful download stores bytes and returns file_ref, filename and size, not contents. When contents are requested, pass the exact saved file_ref to document.read; use an automatic read already returned. Saving/uploading alone does not require reading.",
+        "default": ""
+      },
+      "selector": {
+        "label": "Link selector",
+        "type": "string",
+        "help": "A CSS selector for the link to the file, such as a[href$=\".pdf\"]. Leave it empty when passing a ref or the file's address.",
+        "default": ""
+      },
+      "address": {
+        "label": "File address",
+        "type": "string",
+        "help": "The file's own http or https address, when you have it rather than a link on the page. Leave it empty when naming the link.",
+        "default": ""
+      },
+      "bridge_id": {
+        "label": "Browser",
+        "type": "string",
+        "help": "Optional ID from List browser tabs/bridges. A page handle already selects its browser; this ID must agree. For a URL choose an ID when several browsers exist. No fallback on disconnect.",
+        "default": ""
+      }
+    },
+    "requires": [],
+    "depends_on": [],
+    "steps": [
+      {
+        "id": "found",
+        "op": "core.dom.tabs",
+        "args": {
+          "target": "*://*/*",
+          "address": "{{config.page}}",
+          "bridge_id": "{{config.bridge_id}}"
+        },
+        "skip_when": "{{config.page}} not_contains ://"
+      },
+      {
+        "id": "shown",
+        "transform": "any",
+        "conditions": [
+          "{{config.page}} not_contains ://",
+          "{{step.found.tabs}} is_not_empty"
+        ]
+      },
+      {
+        "id": "opened",
+        "op": "core.dom.open",
+        "args": {
+          "target": "*://*/*",
+          "address": "{{config.page}}",
+          "bridge_id": "{{step.found.bridge_id}}"
+        },
+        "skip_when": "{{step.shown}} equal true"
+      },
+      {
+        "id": "tab",
+        "transform": "coalesce",
+        "values": [
+          "{{step.found.matched_tab.page}}",
+          "{{step.opened.page}}",
+          "{{config.page}}"
+        ]
+      },
+      {
+        "id": "saved",
+        "op": "core.dom.download",
+        "args": {
+          "target": "*://*/*",
+          "page": "{{step.tab}}",
+          "ref": "{{config.ref}}",
+          "selector": "{{config.selector}}",
+          "address": "{{config.address}}",
+          "bridge_id": "{{config.bridge_id}}"
+        }
+      }
+    ],
+    "output": {
+      "render": [
+        {
+          "type": "file_artifact",
+          "source": "step.saved",
+          "label": "Saved file"
+        },
+        {
+          "type": "json",
+          "source": "step.saved",
+          "label": "Saved file"
+        }
+      ]
+    }
+  }
+}

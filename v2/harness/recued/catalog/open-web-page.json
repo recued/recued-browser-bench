@@ -1,0 +1,79 @@
+{
+  "recipe_id": "open-web-page",
+  "version": 6,
+  "publisher_id": "recued-core",
+  "recipe": {
+    "recipe_id": "open-web-page",
+    "chat_exposed": true,
+    "version": 6,
+    "ttl": 0,
+    "metadata": {
+      "name": "Open a web page",
+      "description": "Use “Open a web page” in Recued. Open an HTTP/S address in Chrome. Reuse a single matching tab or open a new background tab when none matches. If several tabs match, inspect the returned handles to choose the intended document.",
+      "author": "recued-core",
+      "supported_platforms": [],
+      "variant_group": "open-web-page",
+      "tags": [
+        "browser",
+        "web",
+        "pack:browser-toolkit"
+      ],
+      "budget_ms": 60000,
+      "min_recued_version": "26.11.25"
+    },
+    "variables": {
+      "url": {
+        "label": "Address",
+        "type": "string",
+        "help": "The http or https address to open, in full."
+      },
+      "bridge_id": {
+        "label": "Browser",
+        "type": "string",
+        "help": "Optional ID from List browser tabs/bridges. A page handle already selects its browser; this ID must agree. For a URL choose an ID when several browsers exist. No fallback on disconnect.",
+        "default": ""
+      }
+    },
+    "requires": [],
+    "depends_on": [],
+    "steps": [
+      {
+        "id": "found",
+        "op": "core.dom.tabs",
+        "args": {
+          "target": "*://*/*",
+          "address": "{{config.url}}",
+          "bridge_id": "{{config.bridge_id}}"
+        }
+      },
+      {
+        "id": "open",
+        "op": "core.dom.open",
+        "args": {
+          "target": "*://*/*",
+          "address": "{{config.url}}",
+          "bridge_id": "{{step.found.bridge_id}}"
+        },
+        "skip_when": "{{step.found.tabs}} is_not_empty"
+      },
+      {
+        "id": "page",
+        "transform": "coalesce",
+        "values": [
+          "{{step.found.tab_selection}}",
+          "{{step.found.matched_tab}}",
+          "{{step.open}}"
+        ]
+      }
+    ],
+    "output": {
+      "render": [
+        {
+          "type": "json",
+          "source": "step.page",
+          "label": "Page"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "recipe_id": "press-on-web-page",
+  "version": 5,
+  "publisher_id": "recued-core",
+  "recipe": {
+    "recipe_id": "press-on-web-page",
+    "chat_exposed": true,
+    "version": 5,
+    "ttl": 0,
+    "metadata": {
+      "name": "Press a key on a web page",
+      "description": "Use “Press a key on a web page” in Recued. Press a key in an element of a page, by its ref or text: Enter sends a field's form or a chat message, Escape closes a dialog; also Tab, arrows, Space or a shortcut like Control+Enter. Asks you first, unless you've allowed it on that site. Presses nothing if the page changed since inspected. Answers what changed.",
+      "author": "recued-core",
+      "supported_platforms": [],
+      "variant_group": "press-on-web-page",
+      "tags": [
+        "browser",
+        "web",
+        "pack:browser-toolkit"
+      ],
+      "budget_ms": 60000,
+      "min_recued_version": "26.12.14"
+    },
+    "variables": {
+      "page": {
+        "label": "Page",
+        "type": "string",
+        "help": "Exact page handle from the latest read/action, in its owning browser. This single-action tool needs a handle. After navigation use the returned new handle; Act accepts a URL when needed."
+      },
+      "ref": {
+        "label": "Element",
+        "type": "string",
+        "help": "The ref of the element, such as e12, from the latest inspection of this page. Leave it empty when passing a selector or a text.",
+        "default": ""
+      },
+      "selector": {
+        "label": "Element by selector",
+        "type": "string",
+        "help": "Use a CSS selector in place of a ref. Leave all targets empty to send the key to current focus.",
+        "default": ""
+      },
+      "text": {
+        "label": "Element by its text",
+        "type": "string",
+        "help": "Or what the element shows or is called on the page, as an inspection names it, such as Search Wikipedia or Sign in. Leave it empty when passing a ref.",
+        "default": ""
+      },
+      "key": {
+        "label": "Key",
+        "type": "string",
+        "help": "The key to press: Enter, Escape, Tab, Space, Backspace, Delete, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Home, End, PageUp, PageDown, F1 to F12, a letter or a digit, after any of Control, Meta, Alt and Shift joined with + (Control+Enter, Shift+Tab)."
+      },
+      "bridge_id": {
+        "label": "Browser",
+        "type": "string",
+        "help": "Optional ID from List browser tabs/bridges. A page handle already selects its browser; this ID must agree. For a URL choose an ID when several browsers exist. No fallback on disconnect.",
+        "default": ""
+      }
+    },
+    "requires": [],
+    "depends_on": [],
+    "steps": [
+      {
+        "id": "press",
+        "op": "core.dom.click",
+        "args": {
+          "target": "*://*/*",
+          "page": "{{config.page}}",
+          "ref": "{{config.ref}}",
+          "selector": "{{config.selector}}",
+          "text": "{{config.text}}",
+          "key": "{{config.key}}",
+          "bridge_id": "{{config.bridge_id}}"
+        }
+      }
+    ],
+    "output": {
+      "render": [
+        {
+          "type": "json",
+          "source": "step.press",
+          "label": "Pressed"
+        },
+        {
+          "type": "file_artifact",
+          "source": "step.press.file_artifacts",
+          "label": "Saved files"
+        }
+      ]
+    }
+  }
+}

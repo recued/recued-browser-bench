@@ -1,0 +1,23 @@
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+import { installHermes } from '../harness/hermes/setup.mjs';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+process.chdir(root);
+if (process.platform !== 'darwin' || process.arch !== 'arm64') throw new Error('V2 targets Apple Silicon macOS.');
+const run = (file, ...args) => execFileSync(file, args, {stdio:'inherit'});
+const python = 'python3.12';
+mkdirSync('.bench', { recursive: true, mode: 0o700 });
+run(process.execPath, 'scripts/release.mjs');
+run('npm','ci','--no-audit','--no-fund');
+run('npm','ci','--no-audit','--no-fund','--prefix','harness/openclaw/runtime','--prefer-offline');
+run(process.execPath,'node_modules/playwright/cli.js','install','chromium','--no-shell');
+run(python, '-I','-m','venv','.bench/venv');
+run('.bench/venv/bin/python','-I','-m','pip','install','--disable-pip-version-check','-r','harness/browser-use/requirements.lock.txt');
+const hermes = installHermes(root, python);
+writeFileSync(join(root,'.bench/hermes-installation.json'), JSON.stringify(hermes,null,2)+'\n');
+const { installed } = await import('./environment.mjs');
+const { settings } = await import('./policy.mjs');
+console.log(installed(settings.arms).versions);

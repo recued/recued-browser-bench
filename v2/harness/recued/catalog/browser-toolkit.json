@@ -1,0 +1,89 @@
+{
+  "manifest_version": 2,
+  "slug": "browser-toolkit",
+  "publisher": "recued-core",
+  "name": "Browser Toolkit",
+  "description": "Use Browser Toolkit in Recued to let your AI list your open tabs, open pages, read them and their tables, ask them questions, take screenshots, scroll them, wait for them to change, and type, click, press keys and send forms on them in Chrome through the Browser Bridge, on sites you are signed in to, one step or many across tabs at a time. Typing, clicks, keys and sent forms ask you first, unless you've allowed them on that site; opening, reading and going to pages ask nothing.",
+  "version": 69,
+  "min_recued_version": "26.12.14",
+  "recipes": [
+    {
+      "slug": "list-browser-bridges",
+      "version": 1
+    },
+    {
+      "slug": "list-browser-tabs",
+      "version": 4
+    },
+    {
+      "slug": "open-web-page",
+      "version": 6
+    },
+    {
+      "slug": "inspect-web-page",
+      "version": 14
+    },
+    {
+      "slug": "read-web-text",
+      "version": 9
+    },
+    {
+      "slug": "read-web-element",
+      "version": 10
+    },
+    {
+      "slug": "wait-for-web-element",
+      "version": 6
+    },
+    {
+      "slug": "read-web-table",
+      "version": 8
+    },
+    {
+      "slug": "save-web-file",
+      "version": 7
+    },
+    {
+      "slug": "screenshot-web-page",
+      "version": 10
+    },
+    {
+      "slug": "save-web-screenshot",
+      "version": 4
+    },
+    {
+      "slug": "ask-web-page",
+      "version": 4
+    },
+    {
+      "slug": "scroll-web-page",
+      "version": 5
+    },
+    {
+      "slug": "type-into-web-page",
+      "version": 6
+    },
+    {
+      "slug": "click-web-element",
+      "version": 7
+    },
+    {
+      "slug": "press-on-web-page",
+      "version": 5
+    },
+    {
+      "slug": "act-on-web-page",
+      "version": 58
+    }
+  ],
+  "requires": [
+    "install_bulk_pack"
+  ],
+  "tags": [
+    "pack:browser-toolkit",
+    "browser",
+    "web"
+  ],
+  "pack_kind": "recipe_pack",
+  "service_kind": "workflow"
+}

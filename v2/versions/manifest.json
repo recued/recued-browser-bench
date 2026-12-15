@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "sequence": 61,
+  "expires_at": "2036-12-12T00:00:00Z",
+  "min_launcher_version": 2,
+  "channels": {
+    "stable": {
+      "version": "26.12.14",
+      "released_at": "2026-12-15T00:00:00Z",
+      "min_supported": "26.10.12",
+      "migration": true,
+      "rollout_pct": 0,
+      "notes_url": "",
+      "artifacts": {
+        "linux-x64": {
+          "url": "https://releases.recued.com/artifacts/61/recued-linux-x64",
+          "sha256": "973a5418d22f79d14b535ec554f0f0940f12ff35f37cc85735f996b5f8ccc509",
+          "sig": "untrusted comment: signature from recued release signer\nRUTil936tuWhcGSeXK4p9sXCTILPgKHRq3VbWCHWsiGl0GIhz8PIM8wyMeaCiMuGz9RJ1BY68nYUaUpthm7722NpaTaGa5hsmAY=\ntrusted comment: recued binary recued-linux-x64 v26.12.14\n14nlXg4+21A6/sXz+oc8VSHaKg1XhDDH730V2uUmjwO5bdfXdIZi5OGamoO1J09Rf07tgcRnLYHBo+1ZhnHZDg==\n"
+        },
+        "linux-arm64": {
+          "url": "https://releases.recued.com/artifacts/61/recued-linux-arm64",
+          "sha256": "12e1a13676ac5794a5280cc7d827f8995b7fbe3745c4e30b8e07f2c2d79daf7e",
+          "sig": "untrusted comment: signature from recued release signer\nRUTil936tuWhcJpIqm3fAteXjYV6W/qdxujIg4i543euLZLjDLIg1STOOMacn7aaFGjgaKwAffTTdISRcxAx3cZteY0t1oXUzwE=\ntrusted comment: recued binary recued-linux-arm64 v26.12.14\nB6l58bMxmdvSSrOYtIEPNFEFIL356z58eiRSBGGeExBHAx45RkrRSpdPsJlp32B76wLrB16xwkE/1+15wWg2Bw==\n"
+        },
+        "macos-x64": {
+          "url": "https://releases.recued.com/artifacts/61/recued-macos-x64",
+          "sha256": "42d9e01987b4db2d47569333892fb1c33f6012ed0ed9f25d847d612b6d3b4932",
+          "sig": "untrusted comment: signature from recued release signer\nRUTil936tuWhcBh9v8cX+LSkrhgzDjenoQ22pAR+WPluzAO7KKi1eYOe6+Lq25kGvD1oMeJrtdhjpE/ZyMCociavciY/YP6Aags=\ntrusted comment: recued binary recued-macos-x64 v26.12.14\nLuGlQ6XR7VkamcqZZ6yONo55B1bnkvEe0f3ajvL5GnETIq1l/D1Cj/+uDMKqeZfAj5oyhlefJeOHpQk41nwtBA==\n"
+        },
+        "macos-arm64": {
+          "url": "https://releases.recued.com/artifacts/61/recued-macos-arm64",
+          "sha256": "2a4febb038d121dbdff56b2b4fee45f4582b545c090311eb01122aac4df679a8",
+          "sig": "untrusted comment: signature from recued release signer\nRUTil936tuWhcJOcAKtkui1yKra+n2P1TP9kpJeP8+t0IlWKlWMATwqfH6wuV2qnp8p9Ir0Y4vUtixVhqv+nwDrqj6k+D6HCLQs=\ntrusted comment: recued binary recued-macos-arm64 v26.12.14\nvJ46PTxwTG5oemJhgT/swFg+KiO41peNJ+tFzLV8/xV3FjsgGhq613mNpKOZSmxck4Priq82jjTXb2qvRsj1Cg==\n"
+        },
+        "windows-x64": {
+          "url": "https://releases.recued.com/artifacts/61/recued-windows-x64.exe",
+          "sha256": "d87d0ae1b70f7e8abf9ff84b0ad8af7073907915b35c2a5d906b97b074d64a11",
+          "sig": "untrusted comment: signature from recued release signer\nRUTil936tuWhcP1Iyyl1kvyd08SqIa4nwkR2iy9GI0N3KKutEzuzz+WCug+V5zpTxBjL2BJdhwr5J5s2GckuTxQ93RtfG0W14gk=\ntrusted comment: recued binary recued-windows-x64.exe v26.12.14\n/isbgcmH5pHWDo3H6xNimUE8yiHJH+VBFPKYWcqqb44vZ0MjArlzTHP1MgXkQ5KDdS20j1e03NuAo1AW37PDBA==\n"
+        },
+        "windows-arm64": {
+          "url": "https://releases.recued.com/artifacts/61/recued-windows-arm64.exe",
+          "sha256": "ec610e96c59c7a9484c7fb30269d779db2ac89e740c125e24ff0ba0c4832b905",
+          "sig": "untrusted comment: signature from recued release signer\nRUTil936tuWhcKJ3WpVimEiQBqYGK/L1qEoTJPIPSgCr74stTtG2VSwSfOaX632Z+26RQnWxYn/axlbyDJi4LCq6G3i9M8KT8wg=\ntrusted comment: recued binary recued-windows-arm64.exe v26.12.14\ngUQ9v1teUyL5SawythRCkH0UkysKUkGIc5qvkvYOV6s0BOAIiczAaeHZwbUPM4U9CB0W7b1o7v9UClJ1INkSBw==\n"
+        },
+        "webclient": {
+          "url": "https://releases.recued.com/artifacts/61/webclient-26.12.14.bundle.json",
+          "sha256": "4da0caa11d2c71432210e34b0134f18d2b47e645852714e20b0efa1a3e1d3b99",
+          "sig": "untrusted comment: signature from recued release signer\nRUTil936tuWhcE7iQMTwcCwnPFSwqcJotCUHIu/XnZKkUUzfx+MiTQ3VDKVHW8ULYSr0JcSmV0A6p5xnyj6HV+YweZeB8wzUFws=\ntrusted comment: recued webclient webclient-26.12.14.bundle.json v26.12.14\ng7PECTU/xCXw7rPduIhbOJRDEkd2Qvtf5vSxOhH3YAVZuNIlXgAg4/EmvufoJtcA/8T7Ej0dmaECSqSVpE/2Dw==\n"
+        },
+        "lib-linux-x64": {
+          "url": "https://releases.recued.com/artifacts/61/better_sqlite3-linux-x64.node",
+          "sha256": "5a42fa1ccc09339c99023e02769da6cd3dcc1e21a9fbba5e5563d4bc240659e3",
+          "sig": "untrusted comment: signature from recued release signer\nRUTil936tuWhcJcVH6j761pSd9AujEw8Gw6u3/DDrdrLbbI0fWNZRdTVzeaNetnagUa3Z7w+96DrpYFESqNGW2z1Tw1FJgTYDws=\ntrusted comment: recued binary better_sqlite3-linux-x64.node v26.12.14\nr4Z3Qija67CqHIvMZURjBv65WVU0OqncxK6YOZznCrMv8fKcqhZBu1K31dmy6+7icoGekkJQeDpe1aHYyo/hAA==\n"
+        },
+        "lib-linux-arm64": {
+          "url": "https://releases.recued.com/artifacts/61/better_sqlite3-linux-arm64.node",
+          "sha256": "28e0ff0f5586d4a7773486901026f01032c753b5f1c568a9a1ee980a01ed0a77",
+          "sig": "untrusted comment: signature from recued release signer\nRUTil936tuWhcJa/zhBIn23lkUHuHwruED4sw4nTR90D5+qojzDTR2LXum5rlqIkZ9J3PY26cU5rw9S9l9/mq275rdrMGhyT4Qs=\ntrusted comment: recued binary better_sqlite3-linux-arm64.node v26.12.14\nipORxL6jQCpt19hTT8X+Jm7TBGuTlM8dNyubn3oMR7dXd0vpVsH/vqjYyz/1SeeODOaC1AfBbJFWWhZ+puWhBw==\n"
+        },
+        "lib-macos-x64": {
+          "url": "https://releases.recued.com/artifacts/61/better_sqlite3-macos-x64.node",
+          "sha256": "6efd4f5309e5ff14b0acb42e191cb54ddf0892c46b4b2d129bf547ae1c88968e",
+          "sig": "untrusted comment: signature from recued release signer\nRUTil936tuWhcOV3NXCh2ZWBRWDdT4mdu103hcWkB0iQ4gJ6EcagfKB/aBmw4LZbT1WDv75+YKyFsXIEtpun0oW2VKEWvG/AIAc=\ntrusted comment: recued binary better_sqlite3-macos-x64.node v26.12.14\nI2UZk5vPgf8fdsBfJlI7SwkqvawdmGGLzMhhao8Ed9r4zIVa8HAxbKt38G/XonlAFGI0BDrX2VQ/mKlObTsfCQ==\n"
+        },
+        "lib-macos-arm64": {
+          "url": "https://releases.recued.com/artifacts/61/better_sqlite3-macos-arm64.node",
+          "sha256": "2155cb5177ed88ff04ea2bbe360e8b164fa89e99e293759a909e1f05ff065d04",
+          "sig": "untrusted comment: signature from recued release signer\nRUTil936tuWhcCtMfpx9mAU0+fG9YfRn4ZAaET4Z6Exgw0jDPveGeNj90S1TFJBALne7vRAIDVy7al9eQBYkpOt9vxj6c2m2tgA=\ntrusted comment: recued binary better_sqlite3-macos-arm64.node v26.12.14\ny1eZPDOTFbRmgSpUN+fAo/bPadlnNs9Mw15PSxF6+Axy+cg6b30rxcNQ8GDSatXBR53KcEBHX76UZEPm9ikHCQ==\n"
+        },
+        "lib-windows-x64": {
+          "url": "https://releases.recued.com/artifacts/61/better_sqlite3-windows-x64.node",
+          "sha256": "8e0cc725ade3d9bb0e02d10dd082baac1107014a1bea8e0af2106c48828847a8",
+          "sig": "untrusted comment: signature from recued release signer\nRUTil936tuWhcDOV6Dk7ohKT7QW+IcVoIuN0swxMwubTP/9oWBAHsgEVwkkaCMwKuZbCRxrhX7C0y3gnLX9dtn1LGffiZCx6NQI=\ntrusted comment: recued binary better_sqlite3-windows-x64.node v26.12.14\n42hQF0aLRZX/VBYjn8q145cDjw3GD5u0HIkxp/MwzmgxFZsJoV2afQP+t8GEs9BnD515kT4HrwiayGcXqD9zBw==\n"
+        },
+        "lib-windows-arm64": {
+          "url": "https://releases.recued.com/artifacts/61/better_sqlite3-windows-arm64.node",
+          "sha256": "fa3df2ae2c479218c6be12017bcc8279623c42d03c1051f4690ee7979ecdd576",
+          "sig": "untrusted comment: signature from recued release signer\nRUTil936tuWhcMjyQE4wqhSIBh3VnHbq246YdhzBHDo47JHGUE662IBvD9lFanzMfHap/1CO5as6I1WllNBCsGu3XvuhLHAdxQg=\ntrusted comment: recued binary better_sqlite3-windows-arm64.node v26.12.14\ntTvbOE5xY/yQ7IsLmkKgdHulIkqKh8XreJy/e0lyMnAr0EOO3ynHzWs2OlRnhNeceeVGKE3m4MVB6xRvqDdfCw==\n"
+        }
+      }
+    }
+  }
+}

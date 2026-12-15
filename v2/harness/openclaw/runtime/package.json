@@ -1,0 +1,5 @@
+{
+  "name": "bench-openclaw-v2",
+  "private": true,
+  "dependencies": {"openclaw": "2026.12.12"}
+}

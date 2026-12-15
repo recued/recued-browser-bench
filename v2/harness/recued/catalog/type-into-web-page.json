@@ -1,0 +1,87 @@
+{
+  "recipe_id": "type-into-web-page",
+  "version": 6,
+  "publisher_id": "recued-core",
+  "recipe": {
+    "recipe_id": "type-into-web-page",
+    "chat_exposed": true,
+    "version": 6,
+    "ttl": 0,
+    "metadata": {
+      "name": "Type into a web page",
+      "description": "Use “Type into a web page” in Recued. Fill a field on a page by its ref or its name: text replaces what it holds, a list takes an option, a checkbox true or false; pick chooses a suggestion. Asks you first, unless you've allowed it on that site, naming the field and the whole text. Types nothing if the page changed since inspected. Answers what changed.",
+      "author": "recued-core",
+      "supported_platforms": [],
+      "variant_group": "type-into-web-page",
+      "tags": [
+        "browser",
+        "web",
+        "pack:browser-toolkit"
+      ],
+      "budget_ms": 60000,
+      "min_recued_version": "26.11.10"
+    },
+    "variables": {
+      "page": {
+        "label": "Page",
+        "type": "string",
+        "help": "Exact page handle from the latest read/action, in its owning browser. This single-action tool needs a handle. After navigation use the returned new handle; Act accepts a URL when needed."
+      },
+      "ref": {
+        "label": "Element",
+        "type": "string",
+        "help": "The ref of the element, such as e12, from the latest inspection of this page. Leave it empty when naming it by its text.",
+        "default": ""
+      },
+      "text": {
+        "label": "Element by its text",
+        "type": "string",
+        "help": "Or what the element shows or is called on the page, as an inspection names it, such as Search Wikipedia or Sign in. Leave it empty when passing a ref.",
+        "default": ""
+      },
+      "value": {
+        "label": "Value",
+        "type": "string",
+        "help": "What to set on the native field. Text replaces text. A native dropdown/select takes an option value or exact visible label, one per line for multiple selection; use the list ref instead of clicking option text. A checkbox takes \"true\" or \"false\"; a radio takes \"true\" on the wanted option (choose another radio to change the group). An already matching state changes nothing. Read back selected/checked state. For custom ARIA widgets use their observed controls and click/read, rather than typing into a non-text element."
+      },
+      "pick": {
+        "label": "Suggestion to pick",
+        "type": "string",
+        "help": "For a field that suggests as you type (a city, a contact, a company): the text of the suggestion to choose, such as London, UK. The value is typed, then the suggestion with this text is clicked and the field checked to hold it. Leave it empty for a field that takes what is typed.",
+        "default": ""
+      },
+      "bridge_id": {
+        "label": "Browser",
+        "type": "string",
+        "help": "Optional ID from List browser tabs/bridges. A page handle already selects its browser; this ID must agree. For a URL choose an ID when several browsers exist. No fallback on disconnect.",
+        "default": ""
+      }
+    },
+    "requires": [],
+    "depends_on": [],
+    "steps": [
+      {
+        "id": "type",
+        "op": "core.dom.write",
+        "args": {
+          "target": "*://*/*",
+          "page": "{{config.page}}",
+          "ref": "{{config.ref}}",
+          "text": "{{config.text}}",
+          "value": "{{config.value}}",
+          "pick": "{{config.pick}}",
+          "bridge_id": "{{config.bridge_id}}"
+        }
+      }
+    ],
+    "output": {
+      "render": [
+        {
+          "type": "json",
+          "source": "step.type",
+          "label": "Typed"
+        }
+      ]
+    }
+  }
+}

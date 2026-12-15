@@ -1,0 +1,139 @@
+{
+  "recipe_id": "read-web-element",
+  "version": 10,
+  "publisher_id": "recued-core",
+  "recipe": {
+    "recipe_id": "read-web-element",
+    "chat_exposed": true,
+    "version": 10,
+    "ttl": 0,
+    "metadata": {
+      "name": "Read part of a web page",
+      "description": "Use “Read part of a web page” in Recued. Read one observed element by reference or CSS selector. Return its outline, text or cleaned HTML. Use form \"transcript\" on one player for selected captions and exact cue times. Coverage and continuation apply to the selected element.",
+      "author": "recued-core",
+      "supported_platforms": [],
+      "variant_group": "read-web-element",
+      "tags": [
+        "browser",
+        "web",
+        "pack:browser-toolkit"
+      ],
+      "budget_ms": 60000,
+      "min_recued_version": "26.11.25",
+      "concurrency_safe": true
+    },
+    "variables": {
+      "page": {
+        "label": "Page",
+        "type": "string",
+        "help": "HTTP/S page URL (opens a tab if needed, subject to approval), or an exact returned page handle. If the URL returns browser_tab_choices, inspect the candidate handles and use the intended tab. Use bridge_id to choose among browsers when passing a URL."
+      },
+      "selector": {
+        "label": "Part of the page",
+        "type": "string",
+        "help": "A CSS selector for the part to read, such as main or #results. The first match is read. Leave it empty to read the element named by ref instead.",
+        "default": ""
+      },
+      "ref": {
+        "label": "Element",
+        "type": "string",
+        "help": "The ref of an element to read, such as e12, from the latest inspection of this page. Leave it empty when passing a selector.",
+        "default": ""
+      },
+      "form": {
+        "label": "Presentation",
+        "type": "enum",
+        "options": [
+          "html",
+          "outline",
+          "text",
+          "transcript"
+        ],
+        "default": "html",
+        "help": "html returns cleaned markup. outline keeps actionable refs. text keeps full prose. transcript reads loaded cues from the showing caption or subtitle tracks of one observed video or audio player."
+      },
+      "from": {
+        "label": "Read start",
+        "type": "number",
+        "help": "0 starts this element. For outline or text, copy next_read. For transcript, copy next_from and check the recording and selected tracks on the next read.",
+        "default": 0
+      },
+      "chars": {
+        "label": "Characters",
+        "type": "number",
+        "help": "Size of one outline, text or transcript part, up to 60000. 0 uses the default. Applies to cue data for a transcript.",
+        "default": 0
+      },
+      "bridge_id": {
+        "label": "Browser",
+        "type": "string",
+        "help": "Optional ID from List browser tabs/bridges. A page handle already selects its browser; this ID must agree. For a URL choose an ID when several browsers exist. No fallback on disconnect.",
+        "default": ""
+      }
+    },
+    "requires": [],
+    "depends_on": [],
+    "steps": [
+      {
+        "id": "found",
+        "op": "core.dom.tabs",
+        "args": {
+          "target": "*://*/*",
+          "address": "{{config.page}}",
+          "bridge_id": "{{config.bridge_id}}"
+        },
+        "skip_when": "{{config.page}} not_contains ://"
+      },
+      {
+        "id": "shown",
+        "transform": "any",
+        "conditions": [
+          "{{config.page}} not_contains ://",
+          "{{step.found.tabs}} is_not_empty"
+        ]
+      },
+      {
+        "id": "opened",
+        "op": "core.dom.open",
+        "args": {
+          "target": "*://*/*",
+          "address": "{{config.page}}",
+          "bridge_id": "{{step.found.bridge_id}}"
+        },
+        "skip_when": "{{step.shown}} equal true"
+      },
+      {
+        "id": "tab",
+        "transform": "coalesce",
+        "values": [
+          "{{step.found.matched_tab.page}}",
+          "{{step.opened.page}}",
+          "{{config.page}}"
+        ]
+      },
+      {
+        "id": "read",
+        "op": "core.dom.inspect",
+        "args": {
+          "target": "*://*/*",
+          "page": "{{step.tab}}",
+          "selector": "{{config.selector}}",
+          "ref": "{{config.ref}}",
+          "form": "{{config.form}}",
+          "from": "{{config.from}}",
+          "chars": "{{config.chars}}",
+          "bridge_id": "{{config.bridge_id}}"
+        }
+      }
+    ],
+    "output": {
+      "render": [
+        {
+          "type": "json",
+          "source": "step.read",
+          "label": "Part of the page"
+        }
+      ]
+    }
+  }
+}

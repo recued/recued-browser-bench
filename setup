@@ -1,4 +1,8 @@
 #!/bin/sh
 set -eu
 cd "$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
-exec node scripts/setup.mjs "$@"
+if [ "${1-}" = "--v1" ]; then
+  shift
+  exec node scripts/setup.mjs "$@"
+fi
+exec node v2/scripts/setup.mjs "$@"

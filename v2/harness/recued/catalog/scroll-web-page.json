@@ -1,0 +1,133 @@
+{
+  "recipe_id": "scroll-web-page",
+  "version": 5,
+  "publisher_id": "recued-core",
+  "recipe": {
+    "recipe_id": "scroll-web-page",
+    "chat_exposed": true,
+    "version": 5,
+    "ttl": 0,
+    "metadata": {
+      "name": "Scroll a web page",
+      "description": "Use “Scroll a web page” in Recued. Scroll a page or observed panel by screen, direction, top or bottom; leave it there. Returns screen position and changes. Useful for content loaded by scrolling. Scrolling can load new content: inspect the resulting page before choosing further controls.",
+      "author": "recued-core",
+      "supported_platforms": [],
+      "variant_group": "scroll-web-page",
+      "tags": [
+        "browser",
+        "web",
+        "pack:browser-toolkit"
+      ],
+      "budget_ms": 60000,
+      "min_recued_version": "26.11.25"
+    },
+    "variables": {
+      "page": {
+        "label": "Page",
+        "type": "string",
+        "help": "HTTP/S page URL (opens a tab if needed, subject to approval), or an exact returned page handle. If the URL returns browser_tab_choices, inspect the candidate handles and use the intended tab. Use bridge_id to choose among browsers when passing a URL."
+      },
+      "to": {
+        "label": "To",
+        "type": "enum",
+        "options": [
+          "next",
+          "previous",
+          "top",
+          "bottom",
+          "left",
+          "right"
+        ],
+        "default": "next",
+        "help": "next moves down one screen and previous moves up. top and bottom move to the vertical ends. left and right move horizontally one screen. A numbered screen takes precedence."
+      },
+      "screen": {
+        "label": "Screen",
+        "type": "number",
+        "help": "A screen to scroll to, counted from 1 at the top, in place of to. 0 uses to.",
+        "default": 0
+      },
+      "selector": {
+        "label": "Part of the page",
+        "type": "string",
+        "help": "A CSS selector for a panel or list to scroll instead of the page, such as #inbox. Leave it empty for the page, or to name it by ref.",
+        "default": ""
+      },
+      "ref": {
+        "label": "Element",
+        "type": "string",
+        "help": "The ref of a panel or list to scroll instead of the page, such as e12, from the latest inspection. Leave it empty when passing a selector.",
+        "default": ""
+      },
+      "bridge_id": {
+        "label": "Browser",
+        "type": "string",
+        "help": "Optional ID from List browser tabs/bridges. A page handle already selects its browser; this ID must agree. For a URL choose an ID when several browsers exist. No fallback on disconnect.",
+        "default": ""
+      }
+    },
+    "requires": [],
+    "depends_on": [],
+    "steps": [
+      {
+        "id": "found",
+        "op": "core.dom.tabs",
+        "args": {
+          "target": "*://*/*",
+          "address": "{{config.page}}",
+          "bridge_id": "{{config.bridge_id}}"
+        },
+        "skip_when": "{{config.page}} not_contains ://"
+      },
+      {
+        "id": "shown",
+        "transform": "any",
+        "conditions": [
+          "{{config.page}} not_contains ://",
+          "{{step.found.tabs}} is_not_empty"
+        ]
+      },
+      {
+        "id": "opened",
+        "op": "core.dom.open",
+        "args": {
+          "target": "*://*/*",
+          "address": "{{config.page}}",
+          "bridge_id": "{{step.found.bridge_id}}"
+        },
+        "skip_when": "{{step.shown}} equal true"
+      },
+      {
+        "id": "tab",
+        "transform": "coalesce",
+        "values": [
+          "{{step.found.matched_tab.page}}",
+          "{{step.opened.page}}",
+          "{{config.page}}"
+        ]
+      },
+      {
+        "id": "scroll",
+        "op": "core.dom.scroll",
+        "args": {
+          "target": "*://*/*",
+          "page": "{{step.tab}}",
+          "to": "{{config.to}}",
+          "screen": "{{config.screen}}",
+          "selector": "{{config.selector}}",
+          "ref": "{{config.ref}}",
+          "bridge_id": "{{config.bridge_id}}"
+        }
+      }
+    ],
+    "output": {
+      "render": [
+        {
+          "type": "json",
+          "source": "step.scroll",
+          "label": "Scrolled"
+        }
+      ]
+    }
+  }
+}
