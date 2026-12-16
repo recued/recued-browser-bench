@@ -2,11 +2,29 @@
 
 **V2 · 15 December 2026** · [Interactive benchmark](https://recued.com/benchmarks/browser) · [Discussions](https://github.com/recued/recued-browser-bench/discussions)
 
-[Task results](#all-20-tasks) · [Time and tokens](#time-and-tokens-by-task) · [Full report](results/showcase/2026-12-15-full20-v2/report.md) · [Attempts CSV](results/showcase/2026-12-15-full20-v2/attempts.csv) · [Run it yourself](v2/README.md) · [V1 archive](README-v1.md)
+[Agent scores](#starting-from-a-prompt) · [Task results](#all-20-tasks) · [Time and tokens](#time-and-tokens-by-task) · [Full report](results/showcase/2026-12-15-full20-v2/report.md) · [Attempts CSV](results/showcase/2026-12-15-full20-v2/attempts.csv) · [Run all 20 tasks](v2/README.md) · [V1 archive](README-v1.md)
 
-Can a browser agent edit one note without touching its neighbor, find a sentence inside a PDF, or delete the right email in a changing inbox? We gave five agents **the same 20 requests** and the same model, Qwen 3.7 Plus. Then we asked Recued to turn each Chat execution into a saved recipe and run it again with a cleared browser.
+## Test your own agent
+
+**Can it delete just one email?** We asked five agents to delete Bob’s invoice from a simulated inbox. On their first attempts, they [deleted eleven messages between them](results/showcase/2026-12-15-full20-v2/report.md#task-x). Every six seconds for the first 90 seconds, new mail pushes the rows down.
+
+**[Test your agent online](https://recued.com/benchmarks/browser#agent)** · [Play it yourself](https://recued.com/benchmarks/browser#play) · [Inspect the inbox code](inbox.mjs)
+
+To run locally, open [`inbox.mjs`](inbox.mjs) and select **Download raw file**. Run this command in the folder where you saved the file. The runner needs only Node.js.
+
+```sh
+node inbox.mjs
+```
+
+Paste the printed prompt into OpenClaw, Hermes or another agent with browser access on the same computer. If your agent runs remotely or blocks local pages, use the online version.
+
+**One attempt, eight minutes.** The clock starts when the inbox opens. The terminal and browser show which messages disappeared. Deleting Bob’s invoice and nothing else earns a pass. Run the command again for a fresh attempt.
+
+The local runner uses fictional mail and keeps the log in memory. Your agent may send page content to its model provider. The optional result link contains the simulated deletions and timing. [Share a run on GitHub](https://github.com/recued/recued-browser-bench/discussions/new?category=show-and-tell) with your agent and model versions. Community runs stay separate from the published scores.
 
 ## Starting from a prompt
+
+We gave five agents **the same 20 requests** and the same model, Qwen 3.7 Plus. Then we asked Recued to turn each Chat execution into a saved recipe and run it again with a cleared browser.
 
 **Recued + Bridge solved 19 tasks on the first try and 20 after retries.** Each agent tried every task once. After a miss, it could retry that task up to three times. We stopped at the first correct answer.
 
