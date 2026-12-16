@@ -1,6 +1,6 @@
 # Recued Browser Bench
 
-**V2 · 15 December 2026**
+**V2 · 15 December 2026** · [Interactive benchmark](https://recued.com/benchmarks/browser) · [Discussions](https://github.com/recued/recued-browser-bench/discussions)
 
 [Task results](#all-20-tasks) · [Time and tokens](#time-and-tokens-by-task) · [Full report](results/showcase/2026-12-15-full20-v2/report.md) · [Attempts CSV](results/showcase/2026-12-15-full20-v2/attempts.csv) · [Run it yourself](v2/README.md) · [V1 archive](README-v1.md)
 
@@ -105,6 +105,16 @@ The recipe column covers replay only. A zero means the replay made no model call
 **Limits.** These tasks informed Recued development. One round on changing sites is a snapshot of this setup. First-try results and retry-assisted results answer different questions. Neither score predicts reliability on unseen sites.
 
 **Interruptions.** A network outage and restart split this run across macOS 27.2.1 and 27.3. We kept ten passes and one interrupted attempt that had model responses. The [outage ledger](results/showcase/2026-12-15-full20-v2/report.md#network-outage) separates 140 entries without an answer or a model response, including two Notes registrations whose creation and cleanup could not be verified. Later timeouts and interrupted attempts count as misses. Two interrupted workers reported 120,173 tokens separately from the gateway totals.
+
+## How would you score it?
+
+In the simulated inbox, browser-use deleted four unrelated emails across three attempts. On the fourth try it deleted only Bob’s invoice. We counted a pass. [See all four attempts and weigh in on the retry rule](https://github.com/recued/recued-browser-bench/discussions/1).
+
+- **Discuss another result.** Select a result on the [task table](https://recued.com/benchmarks/browser#tasks), copy the attempt link and include it in [a discussion](https://github.com/recued/recued-browser-bench/discussions).
+- **[Share a rerun](https://github.com/recued/recued-browser-bench/discussions/new?category=show-and-tell).** Run a task on your own machine with your own model access. Include missed attempts and any setup differences. GitHub hosts the public report. Community results stay separate from the published scores.
+- **[Propose a task](https://github.com/recued/recued-browser-bench/discussions/new?category=ideas).** Include a prompt, a way to reset the starting state and a check that would catch a convincing but wrong answer.
+
+Only share evidence you have reviewed for private data. Keep credentials, cookies, browser profiles and raw working directories private.
 
 ## Check the results
 

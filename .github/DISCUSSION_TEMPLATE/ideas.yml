@@ -1,0 +1,24 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suggest a task for a future edition. [Browse the current tasks](https://recued.com/benchmarks/browser#tasks) or [discuss an existing score](https://github.com/recued/recued-browser-bench/discussions/categories/general).
+  - type: textarea
+    id: prompt
+    attributes:
+      label: What would you ask the agent to do?
+      description: Write the exact request and explain what it tests.
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: How could every agent start in the same state?
+      description: Describe a simulation or public practice site, test data and reset steps. Leave out credentials and personal information.
+  - type: textarea
+    id: check
+    attributes:
+      label: What would prove success?
+      description: Describe an observable outcome and one mistake that should fail even if the agent says it succeeded.
+    validations:
+      required: true

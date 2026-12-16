@@ -1,0 +1,40 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share a run you completed on your own machine. [Set up the runner](https://github.com/recued/recued-browser-bench/blob/v2.0.0/v2/README.md#before-you-start) or [see the published attempts](https://recued.com/benchmarks/browser#tasks).
+
+        This discussion is public. A submission does not run code or change the published scores.
+  - type: input
+    id: task
+    attributes:
+      label: Task and agent
+      description: Include the task letter and the agent or saved recipe you ran.
+      placeholder: X · browser-use
+    validations:
+      required: true
+  - type: input
+    id: reference
+    attributes:
+      label: Published attempt for comparison
+      description: Open a result in the task table and select Copy link.
+      placeholder: https://recued.com/benchmarks/browser#run/X/browser-use/1
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup
+      description: Include the benchmark tag or commit, agent and browser versions, model, operating system and any changes to the prompt, budget or checker.
+    validations:
+      required: true
+  - type: textarea
+    id: attempts
+    attributes:
+      label: What happened on each attempt?
+      description: Include misses and timeouts in order. Add time, tokens, observed actions and your interpretation where available.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence you can share publicly
+      description: Attach a redacted screenshot or paste a short excerpt. Remove personal information, API keys, cookies and account details. Keep browser profiles, raw logs and working directories private.
