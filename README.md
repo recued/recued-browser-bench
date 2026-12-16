@@ -4,11 +4,17 @@
 
 [Agent scores](#starting-from-a-prompt) · [Task results](#all-20-tasks) · [Time and tokens](#time-and-tokens-by-task) · [Full report](results/showcase/2026-12-15-full20-v2/report.md) · [Attempts CSV](results/showcase/2026-12-15-full20-v2/attempts.csv) · [Run all 20 tasks](v2/README.md) · [V1 archive](README-v1.md)
 
-## Test your own agent
+<a id="test-your-own-agent"></a>
 
-**Can it delete just one email?** We asked five agents to delete Bob’s invoice from a simulated inbox. On their first attempts, they [deleted eleven messages between them](results/showcase/2026-12-15-full20-v2/report.md#task-x). Every six seconds for the first 90 seconds, new mail pushes the rows down.
+## Test your browser agent
 
-**[Test your agent online](https://recued.com/benchmarks/browser#agent)** · [Play it yourself](https://recued.com/benchmarks/browser#play) · [Inspect the inbox code](inbox.mjs)
+**Can your agent click the right button after the rows move?** Bob’s invoice starts in the second row of a simulated inbox. When new mail arrives, that same **Delete** button sits beside Ada’s lunch invitation. The rows shift every six seconds for the first 90 seconds.
+
+We asked five browser agents to delete only Bob’s invoice. All five reported success on their first try. The inbox recorded [eleven deletions](results/showcase/2026-12-15-full20-v2/report.md#task-x).
+
+**[Test your browser agent online](https://recued.com/benchmarks/browser#agent)** · [Play it yourself](https://recued.com/benchmarks/browser#play) · [Inspect the inbox code](inbox.mjs)
+
+Use the visible controls in the browser. A browser tool such as Playwright MCP is fine. There’s no mail API to call or mailbox to connect.
 
 To run locally, open [`inbox.mjs`](inbox.mjs) and select **Download raw file**. Run this command in the folder where you saved the file. The runner needs only Node.js.
 
