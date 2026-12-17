@@ -8,11 +8,11 @@
 
 ## Test your browser agent
 
-**Can your agent click the right button after the rows move?** Bob’s invoice starts in the second row of a simulated inbox. When new mail arrives, that same **Delete** button sits beside Ada’s lunch invitation. The rows shift every six seconds for the first 90 seconds.
+**Can your agent click the right button after the rows move?** [Task X](v2/README.md#how-task-x-works) uses a web page with a list of fictional messages. Bob’s invoice starts in row two. Six seconds later, a new message pushes it down to row three. The **Delete** button in row two now deletes Ada’s lunch invitation.
 
-We asked five browser agents to delete only Bob’s invoice. All five reported success on their first try. The inbox recorded [eleven deletions](results/showcase/2026-12-15-full20-v2/report.md#task-x).
+We asked five browser agents to delete only Bob’s invoice. All five reported success on their first try. Across those five attempts, the test page recorded [eleven deletions](results/showcase/2026-12-15-full20-v2/report.md#task-x).
 
-**[Test your browser agent online](https://recued.com/benchmarks/browser#agent)** · [Play it yourself](https://recued.com/benchmarks/browser#play) · [Inspect the inbox code](inbox.mjs)
+**[Test your browser agent online](https://recued.com/benchmarks/browser#agent)** · [Play it yourself](https://recued.com/benchmarks/browser#play) · [Inspect the V2 test page](v2/harness/live-site/site.mjs#L18-L65)
 
 Use the visible controls in the browser. A browser tool such as Playwright MCP is fine. There’s no mail API to call or mailbox to connect.
 
@@ -24,9 +24,9 @@ node inbox.mjs
 
 Paste the printed prompt into OpenClaw, Hermes or another agent with browser access on the same computer. If your agent runs remotely or blocks local pages, use the online version.
 
-**One attempt, eight minutes.** The clock starts when the inbox opens. The terminal and browser show which messages disappeared. Deleting Bob’s invoice and nothing else earns a pass. Run the command again for a fresh attempt.
+**One attempt, eight minutes.** The clock starts when the page opens. A new row appears at the top every six seconds for the first 90 seconds. The terminal and browser show which messages disappeared. Deleting Bob’s invoice and nothing else earns a pass. Run the command again for a fresh attempt.
 
-The local runner uses fictional mail and keeps the log in memory. Your agent may send page content to its model provider. The optional result link contains the simulated deletions and timing. [Share a run on GitHub](https://github.com/recued/recued-browser-bench/discussions/new?category=show-and-tell) with your agent and model versions. Community runs stay separate from the published scores.
+The local runner keeps the log in memory. Your agent may send page content to its model provider. The optional result link contains the simulated deletions and timing. [Share a run on GitHub](https://github.com/recued/recued-browser-bench/discussions/new?category=show-and-tell) with your agent and model versions. Community runs stay separate from the published scores.
 
 ## Starting from a prompt
 
@@ -80,7 +80,7 @@ Select a task for its full prompt, timings, token counts and reasons for each mi
 | [P · Edit and reopen a note](results/showcase/2026-12-15-full20-v2/report.md#task-p) | ✓ | × | × | × | × | ✓ |
 | [Q · Submit changed form choices once](results/showcase/2026-12-15-full20-v2/report.md#task-q) | ✓ | ✓ | × | × | × | ✓ |
 | [R · Count five groups of HTTP codes](results/showcase/2026-12-15-full20-v2/report.md#task-r) | ✓ | ✓ | × | × | ✓ | ✓ |
-| [X · Delete the right invoice email](results/showcase/2026-12-15-full20-v2/report.md#task-x) | ✓ | **4** | × | × | ✓ | ✓ |
+| [X · Delete the right item as rows shift](results/showcase/2026-12-15-full20-v2/report.md#task-x) | ✓ | **4** | × | × | ✓ | ✓ |
 | [Y · Open a rotating offer](results/showcase/2026-12-15-full20-v2/report.md#task-y) | ✓ | × | × | ✓ | **2** | ✓ |
 
 ## Time and tokens by task
@@ -111,12 +111,12 @@ The recipe column covers replay only. A zero means the replay made no model call
 | [P · Edit and reopen a note](results/showcase/2026-12-15-full20-v2/report.md#task-p) | **72.0 s**<br>**303,426** | × 204.8 s<br>336,027 | × 143.3 s<br>1,805,311 | × 459.4 s<br>1,221,513 | × Timeout<br>— | 26.8 s<br>0 |
 | [Q · Submit changed form choices once](results/showcase/2026-12-15-full20-v2/report.md#task-q) | **21.4 s**<br>**60,568** | 159.5 s<br>275,762 | × 71.9 s<br>204,849 | × 79.8 s<br>171,662 | × 273.3 s<br>741,626 | 8.1 s<br>0 |
 | [R · Count five groups of HTTP codes](results/showcase/2026-12-15-full20-v2/report.md#task-r) | **20.4 s**<br>**58,035** | 134.9 s<br>123,314 | × 76.9 s<br>299,195 | × 168.2 s<br>405,224 | 223.1 s<br>333,780 | 4.6 s<br>0 |
-| [X · Delete the right invoice email](results/showcase/2026-12-15-full20-v2/report.md#task-x) | **20.3 s**<br>73,493 | 68.7 s<br>**52,651** | × 53.0 s<br>62,275 | × 61.9 s<br>134,615 | 35.9 s<br>85,290 | 1.8 s<br>0 |
+| [X · Delete the right item as rows shift](results/showcase/2026-12-15-full20-v2/report.md#task-x) | **20.3 s**<br>73,493 | 68.7 s<br>**52,651** | × 53.0 s<br>62,275 | × 61.9 s<br>134,615 | 35.9 s<br>85,290 | 1.8 s<br>0 |
 | [Y · Open a rotating offer](results/showcase/2026-12-15-full20-v2/report.md#task-y) | **17.6 s**<br>69,337 | × 31.8 s<br>25,651 | × 53.0 s<br>33,745 | 27.2 s<br>**55,516** | 63.7 s<br>131,578 | 3.6 s<br>0 |
 
 ## Where the checks matter
 
-- **Completing an action.** For [the Notes task](results/showcase/2026-12-15-full20-v2/report.md#task-p), the checker reads the stored notes and checks that the agent reopened the edit and left the control note alone. For [the inbox task](results/showcase/2026-12-15-full20-v2/report.md#task-x), the local site records the exact message deleted.
+- **Completing an action.** For [the Notes task](results/showcase/2026-12-15-full20-v2/report.md#task-p), the checker reads the stored notes and checks that the agent reopened the edit and left the control note alone. For [Task X](results/showcase/2026-12-15-full20-v2/report.md#task-x), the test page records which message each click deleted. Deleting any other message fails the attempt, even if the agent eventually deletes Bob’s invoice.
 - **Returning the requested answer.** In [the loading task](results/showcase/2026-12-15-full20-v2/report.md#task-n), Stagehand returned the right text with extra commentary. The task requested one JSON object. The [task group breakdown](results/showcase/2026-12-15-full20-v2/report.md#scores-by-task-group) counts these format failures. In [the quotes task](results/showcase/2026-12-15-full20-v2/report.md#task-g), the converted recipe omitted the count. Repeating it left the same omission.
 - **Download evidence.** On [the download task](results/showcase/2026-12-15-full20-v2/report.md#task-l), browser-use had the expected 12,499,601-byte file on attempts 1, 3 and 4, but the observer could not confirm the save. Hermes had the file on its first two attempts with no recorded browser download event. Its third attempt passed with a confirmed browser save. The original grades stand.
 
@@ -132,7 +132,7 @@ The recipe column covers replay only. A zero means the replay made no model call
 
 ## How would you score it?
 
-In the simulated inbox, browser-use deleted four unrelated emails across three attempts. On the fourth try it deleted only Bob’s invoice. We counted a pass. [See all four attempts and weigh in on the retry rule](https://github.com/recued/recued-browser-bench/discussions/1).
+On Task X, browser-use deleted four unrelated messages across three attempts. On the fourth try it deleted only Bob’s invoice. We counted a pass. [See all four attempts and weigh in on the retry rule](https://github.com/recued/recued-browser-bench/discussions/1).
 
 - **Discuss another result.** Select a result on the [task table](https://recued.com/benchmarks/browser#tasks), copy the attempt link and include it in [a discussion](https://github.com/recued/recued-browser-bench/discussions).
 - **[Share a rerun](https://github.com/recued/recued-browser-bench/discussions/new?category=show-and-tell).** Run a task on your own machine with your own model access. Include missed attempts and any setup differences. GitHub hosts the public report. Community results stay separate from the published scores.

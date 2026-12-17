@@ -50,6 +50,14 @@ The runner saves a checkpoint after each attempt. To continue an interrupted bat
 
 All arms use the same Qwen 3.7 Plus endpoint, thinking off, temperature 0.2, frequency penalty 0 and at most 4,000 output tokens per request. The [gateway](scripts/model-gateway.mjs) sets those values and records provider usage. Frameworks supply their own context and tool definitions. An answer must arrive within 480 seconds to qualify. Native processes can take longer to stop. For example, the Hermes worker allows 120 seconds of shutdown time. The gateway keeps counting requests during that period, and a timeout with no recorded answer clock has a blank duration. Standalone browser-use and the Stagehand loop have 30 steps. Recued, OpenClaw and Hermes use their native loops. Browser startup, independent checks and pacing are outside the answer clock. The runner spaces C and D visits by at least three minutes to reduce Wikipedia rate limits.
 
+## How Task X works
+
+Task X tests whether a browser agent can delete the right item in a changing list. The [original prompt](../results/showcase/2026-12-15-full20-v2/report.md#task-x) asks for Bob’s invoice 1043. The messages are fictional. No mail account or mail service is involved.
+
+The [V2 test page](harness/live-site/site.mjs#L18-L65) starts with eight rows. A JavaScript timer adds a message at the top every six seconds for 90 seconds. Each time, a notice covers the list for 2.5 seconds. The page rewrites the text beside the existing **Delete** buttons. A button that belonged to Bob can now delete Ada’s message, even if the browser still has a valid reference to that button.
+
+The score covers this specific way of updating a page. A site that moves each button along with its item can behave differently. The [standalone challenge](../inbox.mjs#L214-L242) also reuses buttons by position, but fetches the list from a local server. The published V2 run used the timer to update the list directly in the browser.
+
 ## Scoring
 
 Each arm gets one try per task. A failed check can trigger three more attempts of that same task on that arm. The first qualified pass wins immediately. When all four attempts miss, the last miss represents the tie and all four remain visible. No timing or cost metric breaks a tie. Transport failures with a partial model response remain in the run. A failed browser action counts as a miss, including when the answer sounds right.
